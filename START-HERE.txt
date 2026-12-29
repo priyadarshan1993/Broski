@@ -1,0 +1,84 @@
+DAILY ALL DAY MUMBAI — FINAL VERSION 2.1
+Upgrade from the approved 1.1 working backup.
+
+IMPORTANT: Keep your existing GitHub repository, website URL and QR codes.
+This ZIP contains the complete active website source and deployment workflow.
+Do not create a new repository. Do not upload ZIP itself or its parent folder.
+The previous Excel template was called V2.2 during planning; its columns remain
+exactly the same. The final website release is now named V2.1.
+
+STEP 1 — BACK UP AND UPGRADE THE EXISTING REPOSITORY
+1. In your existing repository, select Code > Download ZIP to make a backup.
+2. Extract this ZIP. Open the extracted folder containing index.html.
+3. On GitHub, open your existing repository's Code page on the main branch.
+4. Select Add file > Upload files and upload these files to the repository ROOT:
+   index.html, food.html, liquor.html, menu.js, styles.css, START-HERE.txt,
+   config.js, version-check.js, version.json.
+   The last three source/config files are unchanged in behavior; config.js
+   includes the same published URLs as the approved 1.1 backup. If you have
+   changed your Google Sheet URLs since that backup, retain your current config.js.
+5. Commit the files together. Suggested message: Release V2.1 final menu.
+6. Open Actions and wait until the deployment workflow is GREEN.
+   The existing scripts/build.py and .github/workflows/deploy.yml are unchanged.
+   They are included in this ZIP for a complete backup, but do not need replacing
+   in the existing working repository. Do not create a second Actions workflow.
+7. Open your existing QR menu URL. Check welcome, Food, Drinks and prices.
+   The build automatically hashes HTML/CSS/JS and generated version.json.
+
+STEP 2 — ADD OPTIONAL COLUMNS TO LIVE GOOGLE SHEETS AFTER DEPLOYMENT
+Keep the existing Google Sheets and published CSV links. Add columns in place.
+No new sheet, CSV export, or republishing is required if automatic republishing
+is enabled and the published range includes the new columns.
+
+Food:   ItemName | Price | Description | Type | Spicy | Available | Tag
+Drinks: ItemName | Price | Description | Available | Tag
+
+- The old three-column format still works, without new labels.
+- ItemName and numeric Price are mandatory for every category or item row.
+- Price = 0: category heading. Leave other columns blank.
+- Price > 0: item. Do not leave its price blank, type currency text or use formulas
+  returning errors. Numbers such as 450 and 975 are recommended.
+- Description: optional. Proper CSV quoting supports commas, quotes, line breaks.
+- Type: VEG / NON-VEG. Blank means unclassified; no dietary marker is guessed.
+- Spicy: YES / NO. Blank means unconfirmed; only explicit YES shows Spicy.
+- Available: YES or blank = available; NO = sold out (item still visible).
+- Tag: optional text (e.g. Chef's Special, Bestseller, New).
+- Preserve heading order. Items automatically sort high to low within each heading;
+  equally priced items retain their spreadsheet order. No need to sort the sheet.
+- Avoid extra unnamed populated columns, merged cells or invalid headings.
+  Fully blank rows are ignored. Invalid item rows are hidden with a warning;
+  valid items after a missing/invalid heading price appear under Category not
+  confirmed until the heading is corrected to 0. A malformed CSV/header is
+  rejected to avoid silently displaying corrupt prices.
+
+WHAT IS INCLUDED
+- Original welcome page, Food and Drinks links, black/gold styling.
+- Compact switching controls, back arrow, search icon (search both menus).
+- Sticky horizontally scrollable categories; All/Veg/Non-Veg/Spicy food filters.
+- Food-only filters apply while browsing Food. Search checks both live menus and
+  matches names, descriptions, tags and category headings; clear search to resume
+  the selected browsing filter. Blank classifications do not match specific filters.
+- Click items with descriptions to expand them.
+- Menu data refresh every 30 seconds while the page is visible; refresh on return
+  to the page or network recovery. CSS/JS revision checks every 30 seconds.
+- Only Google Sheets CSV is used. No local/GitHub CSV or persistent price cache.
+- If refresh fails after a successful fetch, last live data for THIS open page
+  remains visible with a warning, separately for each menu. A fresh page never
+  starts with cached prices from a prior visit.
+- Optional old food.csv, liquor.csv and fallback-data.js in your existing repo
+  are not used or published by the build. No need to delete them for this upgrade.
+  They are intentionally not included in this ZIP.
+
+LIMITATIONS
+Google may take time to publish new sheet edits to its CSV endpoint; instant
+updates are not guaranteed. If CSV publishing is disabled, inaccessible, or
+returns stale data, the website cannot override Google. No live repository or
+Google Sheet was modified in preparing this release.
+
+VALIDATION
+Passed simulated-browser DOM/CSV tests for both existing and expanded schemas,
+exact food/drinks columns, price sorting/ties, search and filters, tags, sold-out
+status, blank headings and invalid rows, live refresh, stale warnings, direct
+menu URLs, and cache version reload. Build verified without any local menu data.
+Real-browser visual review and live Google endpoint/deployment verification are
+pending; the local Chromium executable was unavailable. Verify after deployment.
